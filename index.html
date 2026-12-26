@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Dropshipping</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <main class="app">
+    <header class="app__header">
+      <h1>Calculadora de Dropshipping</h1>
+      <p>Costo real, precio de venta y ganancia neta por producto.</p>
+    </header>
+
+    <div class="app__grid">
+
+      <!-- ===== FORMULARIO ===== -->
+      <section class="panel">
+        <h2 class="panel__title">Datos del producto</h2>
+
+        <form id="form" class="form" novalidate>
+
+          <div class="field">
+            <label for="nombre">Nombre del producto</label>
+            <div class="input-wrap">
+              <input id="nombre" name="nombre" type="text" placeholder="Ej: Reloj inteligente" />
+            </div>
+            <small class="hint">Escribe el nombre del producto que vas a vender.</small>
+          </div>
+
+          <div class="field">
+            <label for="precioProveedor">Precio del proveedor</label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input id="precioProveedor" type="number" min="0" step="0.01" value="0" inputmode="decimal" />
+            </div>
+            <small class="hint">Ingresa cuánto te cobra el proveedor por el producto.</small>
+          </div>
+
+          <div class="field">
+            <label for="envio">Costo de envío</label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input id="envio" type="number" min="0" step="0.01" value="0" inputmode="decimal" />
+            </div>
+            <small class="hint">Ingresa el costo de envío por cada producto.</small>
+          </div>
+
+          <div class="field">
+            <label for="publicidad">Publicidad por venta</label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input id="publicidad" type="number" min="0" step="0.01" value="0" inputmode="decimal" />
+            </div>
+            <small class="hint">Ingresa cuánto gastas en publicidad para conseguir una venta.</small>
+          </div>
+
+          <div class="field">
+            <label for="otrosGastos">Otros gastos</label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input id="otrosGastos" type="number" min="0" step="0.01" value="0" inputmode="decimal" />
+            </div>
+            <small class="hint">Ingresa cualquier otro costo por producto (comisiones, empaque, etc.).</small>
+          </div>
+
+          <div class="field">
+            <label for="devolucion">Costo de envío por devolución</label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input id="devolucion" type="number" min="0" step="0.01" value="0" readonly />
+            </div>
+            <small class="hint">Se iguala automáticamente al costo de envío.</small>
+          </div>
+
+          <div class="field">
+            <label for="tasaDevolucion">Tasa de devolución</label>
+            <div class="input-wrap">
+              <input id="tasaDevolucion" type="number" min="0" max="100" step="0.1" value="0" inputmode="decimal" />
+              <span class="input-suffix">%</span>
+            </div>
+            <small class="hint">Ingresa qué porcentaje de tus ventas estimas que serán devueltas (de 0 a 100).</small>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="field">
+            <label for="margen">Margen de ganancia deseado</label>
+            <div class="input-wrap">
+              <input id="margen" type="number" min="0" max="99" step="0.1" value="0" inputmode="decimal" />
+              <span class="input-suffix">%</span>
+            </div>
+            <small class="hint">Ingresa el porcentaje de ganancia que quieres obtener sobre el precio de venta.</small>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="btnReset" class="btn btn--ghost">Limpiar</button>
+            <button type="submit" class="btn btn--primary">Calcular</button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- ===== RESULTADOS ===== -->
+      <section class="panel panel--results">
+        <h2 class="panel__title">Resultados</h2>
+
+        <div class="results" aria-live="polite">
+
+          <div class="result result--highlight">
+            <span class="result__label">Precio de venta sugerido</span>
+            <span class="result__value" id="rPrecio">$0.00</span>
+            <span class="result__meta" id="rProducto">—</span>
+          </div>
+
+          <div class="result">
+            <span class="result__label">Costo total por unidad</span>
+            <span class="result__value" id="rCostoTotal">$0.00</span>
+          </div>
+
+          <div class="result">
+            <span class="result__label">Ganancia neta por unidad</span>
+            <span class="result__value result__value--good" id="rGanancia">$0.00</span>
+          </div>
+
+          <div class="result">
+            <span class="result__label">Margen real</span>
+            <span class="result__value" id="rMargenReal">0%</span>
+          </div>
+
+          <div class="result">
+            <span class="result__label">ROI sobre costo</span>
+            <span class="result__value" id="rRoi">0%</span>
+          </div>
+
+          <div class="result">
+            <span class="result__label">Costo por devolución (prorrateado)</span>
+            <span class="result__value" id="rDevolucion">$0.00</span>
+          </div>
+
+          <div class="result result--warn" id="warnBox" hidden>
+            <span class="result__label">⚠️ Aviso</span>
+            <span class="result__value result__value--warn" id="rWarn">—</span>
+          </div>
+
+        </div>
+
+        <p class="disclaimer">
+          Los cálculos son estimaciones. Ajusta según tu proveedor y pasarela de pago.
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
